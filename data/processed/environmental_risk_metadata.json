@@ -1,0 +1,124 @@
+{
+    "project": "GeoMind AI",
+    "study_area": "Delhi, India",
+    "assessment_year": 2025,
+    "observation_period": "May 2020-2025",
+    "grid_resolution_m": 1000,
+    "total_grid_cells": 1622,
+    "valid_risk_cells": 1622,
+    "excluded_risk_cells": 0,
+    "assessed_grid_area_km2": 1485.6117678631779,
+    "mean_environmental_stress": 22.391337244998628,
+    "high_priority_cells": 5,
+    "high_priority_grid_area_km2": 4.144897012908254,
+    "weight_robust_priority_cells": 4,
+    "indicator_weights": {
+        "Historical_Vegetation_Loss": 0.25,
+        "Recent_Vegetation_Loss": 0.15,
+        "Current_Thermal_Stress": 0.25,
+        "Temperature_Increase": 0.2,
+        "Built_Up_Index_Increase": 0.15
+    },
+    "indicator_normalization": [
+        {
+            "Indicator": "Historical_Vegetation_Loss",
+            "Source_Column": "Vegetation_Loss_Percentage",
+            "Lower_Reference": 0.0,
+            "Upper_Reference": 17.57801305906822,
+            "Positive_Cells": 1576,
+            "Positive_Percentage": 97.16399506781751,
+            "Normalization_Method": "All-cell P95",
+            "Weight": 0.25
+        },
+        {
+            "Indicator": "Recent_Vegetation_Loss",
+            "Source_Column": "Loss_Percentage_2024_2025",
+            "Lower_Reference": 0.0,
+            "Upper_Reference": 11.35800326814847,
+            "Positive_Cells": 1565,
+            "Positive_Percentage": 96.48581997533908,
+            "Normalization_Method": "All-cell P95",
+            "Weight": 0.15
+        },
+        {
+            "Indicator": "Current_Thermal_Stress",
+            "Source_Column": "LST_2025",
+            "Lower_Reference": 38.004281917205766,
+            "Upper_Reference": 48.81145167388767,
+            "Positive_Cells": 1622,
+            "Positive_Percentage": 100.0,
+            "Normalization_Method": "P05-P95 relative temperature",
+            "Weight": 0.25
+        },
+        {
+            "Indicator": "Temperature_Increase",
+            "Source_Column": "LST_Change_C",
+            "Lower_Reference": 0.0,
+            "Upper_Reference": 2.0886540445988686,
+            "Positive_Cells": 9,
+            "Positive_Percentage": 0.5548705302096177,
+            "Normalization_Method": "Positive maximum - sparse sample",
+            "Weight": 0.2
+        },
+        {
+            "Indicator": "Built_Up_Index_Increase",
+            "Source_Column": "NDBI_Change",
+            "Lower_Reference": 0.0,
+            "Upper_Reference": 0.03479113848862113,
+            "Positive_Cells": 254,
+            "Positive_Percentage": 15.659679408138102,
+            "Normalization_Method": "Positive-only P95",
+            "Weight": 0.15
+        }
+    ],
+    "risk_category_thresholds": [
+        20,
+        40,
+        60,
+        80
+    ],
+    "sensitivity_scenarios": 1000,
+    "mean_category_stability_pct": 94.04401972872996,
+    "regression_model": {
+        "selected_model": "Ridge Regression",
+        "baseline_rmse": 0.08909380604118199,
+        "test_rmse": 0.03110428674676849,
+        "test_r2": 0.6677329164335726
+    },
+    "classification_model": {
+        "selected_model": "Random Forest",
+        "loss_threshold_pct": 5,
+        "score_threshold": 0.5,
+        "positive_training_cells": 225,
+        "positive_testing_cells": 63,
+        "no_skill_average_precision": 0.16981132075471697,
+        "test_average_precision": 0.6841342802477978,
+        "test_precision": 0.5121951219512195,
+        "test_recall": 0.6666666666666666,
+        "test_f1": 0.5793103448275863,
+        "true_negatives": 268,
+        "false_positives": 40,
+        "false_negatives": 21,
+        "true_positives": 42,
+        "calibrated": false
+    },
+    "methodological_limitations": [
+        "Relative environmental stress screening index",
+        "Provisional analyst-assigned weights",
+        "Historical and recent vegetation loss overlap",
+        "Positive-change normalization is data dependent",
+        "Sparse positive changes use observed maximum",
+        "Small positive changes may reflect observation variability",
+        "NDBI is a built-up index proxy",
+        "NDVI decline does not prove deforestation",
+        "LST is surface temperature, not air temperature",
+        "Endpoint temperature change is not a climate trend",
+        "No population or infrastructure exposure model",
+        "ML scores are not calibrated probabilities",
+        "Future-year forecasting is not validated",
+        "Sensitivity ranges are not confidence intervals",
+        "Sensitivity analysis varies weights only",
+        "Map markers represent grid centroids",
+        "Area totals represent classified grid footprints"
+    ]
+}

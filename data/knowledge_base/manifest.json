@@ -1,0 +1,16 @@
+{
+  "embedding_model": "nomic-embed-text",
+  "document_count": 87,
+  "embedding_dimensions": 768,
+  "source_hashes": {
+    "delhi_environmental_risk_2025.csv": "85ab884d145467f7e8bd812efe9332f74c83b38d614d9ac563793606f9f15633",
+    "environmental_risk_summary.csv": "abfc90426997a9ee8a947a123d0a9a18adb51b34b9526a53c0e0aaf9b61ccd86",
+    "environmental_risk_metadata.json": "c5ea09b9a435531a99f16974e81e647122936a6ed766540d3a79102b42dba32e",
+    "ml_model_summary.json": "18378b63533642ad4c971bb3599c75e6849f84142ef6b20445344359485cb413",
+    "ml_model_comparison.csv": "119ccc6f9877f47e4205d2b6393d40df70251f3870b6905488725c59f4a11107",
+    "ml_classification_comparison.csv": "35f51900dc0adee70f994c2534c285f6123c876cbb2aaa3cd589614c8e1f9fc8",
+    "ml_classification_feature_importance.csv": "7780a14bb67c6dadf8b4cb55e5a4fefb65c0a987aba984d8467f20d2b6d33281",
+    "risk_indicator_normalization.csv": "a3bc9bb4b1e99c798a8368796ec50c5bc5f89f08d24f4d89cceded012534c996",
+    "environmental_priority_grids.csv": "38d7e27ae7c9f30dae8c0398d938b42d21169bb0f7f1f60448bffacff6cea369"
+  }
+}

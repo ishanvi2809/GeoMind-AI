@@ -1,0 +1,524 @@
+[
+  {
+    "id": "D0001",
+    "title": "GeoMind AI project overview",
+    "content": "GeoMind AI is a geospatial environmental analysis system for Delhi, India. It integrates satellite observations, vegetation change detection, land surface temperature, built-up index analysis, spatial hotspot clustering, machine learning and environmental stress screening. The study uses May observations from 2020 through 2025 and approximately 1 km spatial grid cells.",
+    "source": "GeoMind AI implemented methodology"
+  },
+  {
+    "id": "D0002",
+    "title": "NDVI interpretation",
+    "content": "NDVI is calculated as (NIR - Red) / (NIR + Red). Higher positive values generally indicate greener vegetation. Negative values may occur over water and other non-vegetated surfaces. NDVI is a spectral vegetation indicator, not a direct measurement of biodiversity or tree cover.",
+    "source": "GeoMind AI implemented methodology"
+  },
+  {
+    "id": "D0003",
+    "title": "Sentinel-2 vegetation methodology",
+    "content": "GeoMind AI uses Sentinel-2 surface reflectance harmonized imagery. May observations are filtered for scene cloud cover below 30 percent and masked using the scene classification layer. Annual NDVI composites use median per-image NDVI values.",
+    "source": "GeoMind AI implemented methodology"
+  },
+  {
+    "id": "D0004",
+    "title": "Vegetation change detection",
+    "content": "Pixel-level NDVI decline of at least 0.10 is classified as detected vegetation loss. An increase of at least 0.10 is classified as vegetation gain. Smaller absolute changes are classified as stable. NDVI decline does not by itself establish deforestation or its cause.",
+    "source": "GeoMind AI implemented methodology"
+  },
+  {
+    "id": "D0005",
+    "title": "NDBI methodology",
+    "content": "The Normalized Difference Built-up Index is calculated as (SWIR - NIR) / (SWIR + NIR). Sentinel-2 bands B11 and B8 are used. NDBI is a spectral proxy and can respond to bare soil, moisture and other surface conditions. An increase does not prove construction.",
+    "source": "GeoMind AI implemented methodology"
+  },
+  {
+    "id": "D0006",
+    "title": "Land surface temperature",
+    "content": "Land surface temperature is derived from Landsat 8 and 9 Collection 2 Level 2 surface temperature observations. The ST_B10 band is converted to Celsius using DN * 0.00341802 + 149 - 273.15. Annual May median composites are used. LST measures surface temperature, not ambient air temperature.",
+    "source": "GeoMind AI implemented methodology"
+  },
+  {
+    "id": "D0007",
+    "title": "Spatial hotspot detection",
+    "content": "Historical vegetation-loss hotspots are identified using DBSCAN on candidate 1 km grid cells. Candidates contain at least 0.15 square kilometres of detected NDVI loss between 2020 and 2025. The clustering distance is 1600 metres and minimum samples is 3. Cluster membership is descriptive, not proof of a statistically significant environmental hazard.",
+    "source": "GeoMind AI implemented methodology"
+  },
+  {
+    "id": "D0008",
+    "title": "Machine learning regression",
+    "content": "Regression estimates grid-level NDVI change between 2024 and 2025. Predictors contain annual NDVI, NDBI and LST values from 2020 through 2024 and historical summary statistics. Ridge Regression, Random Forest and Gradient Boosting were compared using spatial cross-validation.",
+    "source": "GeoMind AI implemented methodology"
+  },
+  {
+    "id": "D0009",
+    "title": "Machine learning classification",
+    "content": "The positive classification target represents grid cells where at least 5 percent of valid observed area experienced pixel-level NDVI decline of at least 0.10 between 2024 and 2025. The threshold is operational and not an established ecological standard. Class weighting addresses remaining class imbalance.",
+    "source": "GeoMind AI implemented methodology"
+  },
+  {
+    "id": "D0010",
+    "title": "Spatial machine learning validation",
+    "content": "Machine learning uses spatial blocks to separate training and test observations. Model selection is based on training cross-validation rather than test scores. Spatial holdout evaluates historical spatial generalization, not future-year forecasting.",
+    "source": "GeoMind AI implemented methodology"
+  },
+  {
+    "id": "D0011",
+    "title": "Environmental stress interpretation",
+    "content": "The Environmental Stress Index is a relative composite screening score from 0 to 100. It combines historical vegetation loss, recent vegetation loss, current thermal stress, positive temperature change and positive NDBI change. The weights and thresholds are analyst-defined. The index does not measure absolute environmental hazard or human health risk.",
+    "source": "GeoMind AI implemented methodology"
+  },
+  {
+    "id": "D0012",
+    "title": "Environmental risk categories",
+    "content": "Environmental Stress Index categories are Very Low below 20, Low from 20 to below 40, Moderate from 40 to below 60, High from 60 to below 80, and Very High from 80 to 100. High-priority cells have scores of at least 60.",
+    "source": "GeoMind AI implemented methodology"
+  },
+  {
+    "id": "D0013",
+    "title": "Weight sensitivity analysis",
+    "content": "Sensitivity analysis evaluates 1000 alternative weight scenarios. Each original indicator weight is perturbed by up to 30 percent and renormalized. Category stability is the percentage of scenarios retaining the original category. It is not a statistical confidence interval or measure of scientific accuracy.",
+    "source": "GeoMind AI implemented methodology"
+  },
+  {
+    "id": "D0014",
+    "title": "ML susceptibility interpretation",
+    "content": "Random Forest classification scores are uncalibrated historical model scores. Full-area fitted scores include training observations. Independent held-out scores are available separately. Neither layer constitutes a validated future forecast. ML scores are excluded from the observed environmental stress index.",
+    "source": "GeoMind AI implemented methodology"
+  },
+  {
+    "id": "D0015",
+    "title": "Environmental intervention guidance",
+    "content": "Potential interventions include field verification, vegetation protection, urban greening, investigation of land cover changes and heat mitigation. Recommendations must be presented as conditional options rather than confirmed site-specific prescriptions. Population exposure, land ownership, local planning constraints and field conditions require additional evidence.",
+    "source": "GeoMind AI implemented methodology"
+  },
+  {
+    "id": "D0016",
+    "title": "Environmental assessment: project",
+    "content": "{\"project\": \"GeoMind AI\"}",
+    "source": "environmental_risk_metadata.json"
+  },
+  {
+    "id": "D0017",
+    "title": "Environmental assessment: study_area",
+    "content": "{\"study_area\": \"Delhi, India\"}",
+    "source": "environmental_risk_metadata.json"
+  },
+  {
+    "id": "D0018",
+    "title": "Environmental assessment: assessment_year",
+    "content": "{\"assessment_year\": 2025}",
+    "source": "environmental_risk_metadata.json"
+  },
+  {
+    "id": "D0019",
+    "title": "Environmental assessment: observation_period",
+    "content": "{\"observation_period\": \"May 2020-2025\"}",
+    "source": "environmental_risk_metadata.json"
+  },
+  {
+    "id": "D0020",
+    "title": "Environmental assessment: grid_resolution_m",
+    "content": "{\"grid_resolution_m\": 1000}",
+    "source": "environmental_risk_metadata.json"
+  },
+  {
+    "id": "D0021",
+    "title": "Environmental assessment: total_grid_cells",
+    "content": "{\"total_grid_cells\": 1622}",
+    "source": "environmental_risk_metadata.json"
+  },
+  {
+    "id": "D0022",
+    "title": "Environmental assessment: valid_risk_cells",
+    "content": "{\"valid_risk_cells\": 1622}",
+    "source": "environmental_risk_metadata.json"
+  },
+  {
+    "id": "D0023",
+    "title": "Environmental assessment: excluded_risk_cells",
+    "content": "{\"excluded_risk_cells\": 0}",
+    "source": "environmental_risk_metadata.json"
+  },
+  {
+    "id": "D0024",
+    "title": "Environmental assessment: assessed_grid_area_km2",
+    "content": "{\"assessed_grid_area_km2\": 1485.6117678631779}",
+    "source": "environmental_risk_metadata.json"
+  },
+  {
+    "id": "D0025",
+    "title": "Environmental assessment: mean_environmental_stress",
+    "content": "{\"mean_environmental_stress\": 22.391337244998628}",
+    "source": "environmental_risk_metadata.json"
+  },
+  {
+    "id": "D0026",
+    "title": "Environmental assessment: high_priority_cells",
+    "content": "{\"high_priority_cells\": 5}",
+    "source": "environmental_risk_metadata.json"
+  },
+  {
+    "id": "D0027",
+    "title": "Environmental assessment: high_priority_grid_area_km2",
+    "content": "{\"high_priority_grid_area_km2\": 4.144897012908254}",
+    "source": "environmental_risk_metadata.json"
+  },
+  {
+    "id": "D0028",
+    "title": "Environmental assessment: weight_robust_priority_cells",
+    "content": "{\"weight_robust_priority_cells\": 4}",
+    "source": "environmental_risk_metadata.json"
+  },
+  {
+    "id": "D0029",
+    "title": "Environmental assessment: indicator_weights",
+    "content": "{\"indicator_weights\": {\"Historical_Vegetation_Loss\": 0.25, \"Recent_Vegetation_Loss\": 0.15, \"Current_Thermal_Stress\": 0.25, \"Temperature_Increase\": 0.2, \"Built_Up_Index_Increase\": 0.15}}",
+    "source": "environmental_risk_metadata.json"
+  },
+  {
+    "id": "D0030",
+    "title": "Environmental assessment: indicator_normalization",
+    "content": "{\"indicator_normalization\": [{\"Indicator\": \"Historical_Vegetation_Loss\", \"Source_Column\": \"Vegetation_Loss_Percentage\", \"Lower_Reference\": 0.0, \"Upper_Reference\": 17.57801305906822, \"Positive_Cells\": 1576, \"Positive_Percentage\": 97.16399506781751, \"Normalization_Method\": \"All-cell P95\", \"Weight\": 0.25}, {\"Indicator\": \"Recent_Vegetation_Loss\", \"Source_Column\": \"Loss_Percentage_2024_2025\", \"Lower_Reference\": 0.0, \"Upper_Reference\": 11.35800326814847, \"Positive_Cells\": 1565, \"Positive_Percentage\": 96.48581997533908, \"Normalization_Method\": \"All-cell P95\", \"Weight\": 0.15}, {\"Indicator\": \"Current_Thermal_Stress\", \"Source_Column\": \"LST_2025\", \"Lower_Reference\": 38.004281917205766, \"Upper_Reference\": 48.81145167388767, \"Positive_Cells\": 1622, \"Positive_Percentage\": 100.0, \"Normalization_Method\": \"P05-P95 relative temperature\", \"Weight\": 0.25}, {\"Indicator\": \"Temperature_Increase\", \"Source_Column\": \"LST_Change_C\", \"Lower_Reference\": 0.0, \"Upper_Reference\": 2.0886540445988686, \"Positive_Cells\": 9, \"Positive_Percentage\": 0.5548705302096177, \"Normalization_Method\": \"Positive maximum - sparse sample\", \"Weight\": 0.2}, {\"Indicator\": \"Built_Up_Index_Increase\", \"Source_Column\": \"NDBI_Change\", \"Lower_Reference\": 0.0, \"Upper_Reference\": 0.03479113848862113, \"Positive_Cells\": 254, \"Positive_Percentage\": 15.659679408138102, \"Normalization_Method\": \"Positive-only P95\", \"Weight\": 0.15}]}",
+    "source": "environmental_risk_metadata.json"
+  },
+  {
+    "id": "D0031",
+    "title": "Environmental assessment: risk_category_thresholds",
+    "content": "{\"risk_category_thresholds\": [20, 40, 60, 80]}",
+    "source": "environmental_risk_metadata.json"
+  },
+  {
+    "id": "D0032",
+    "title": "Environmental assessment: sensitivity_scenarios",
+    "content": "{\"sensitivity_scenarios\": 1000}",
+    "source": "environmental_risk_metadata.json"
+  },
+  {
+    "id": "D0033",
+    "title": "Environmental assessment: mean_category_stability_pct",
+    "content": "{\"mean_category_stability_pct\": 94.04401972872996}",
+    "source": "environmental_risk_metadata.json"
+  },
+  {
+    "id": "D0034",
+    "title": "Environmental assessment: regression_model",
+    "content": "{\"regression_model\": {\"selected_model\": \"Ridge Regression\", \"baseline_rmse\": 0.08909380604118199, \"test_rmse\": 0.03110428674676849, \"test_r2\": 0.6677329164335726}}",
+    "source": "environmental_risk_metadata.json"
+  },
+  {
+    "id": "D0035",
+    "title": "Environmental assessment: classification_model",
+    "content": "{\"classification_model\": {\"selected_model\": \"Random Forest\", \"loss_threshold_pct\": 5, \"score_threshold\": 0.5, \"positive_training_cells\": 225, \"positive_testing_cells\": 63, \"no_skill_average_precision\": 0.16981132075471697, \"test_average_precision\": 0.6841342802477978, \"test_precision\": 0.5121951219512195, \"test_recall\": 0.6666666666666666, \"test_f1\": 0.5793103448275863, \"true_negatives\": 268, \"false_positives\": 40, \"false_negatives\": 21, \"true_positives\": 42, \"calibrated\": false}}",
+    "source": "environmental_risk_metadata.json"
+  },
+  {
+    "id": "D0036",
+    "title": "Environmental assessment: methodological_limitations",
+    "content": "{\"methodological_limitations\": [\"Relative environmental stress screening index\", \"Provisional analyst-assigned weights\", \"Historical and recent vegetation loss overlap\", \"Positive-change normalization is data dependent\", \"Sparse positive changes use observed maximum\", \"Small positive changes may reflect observation variability\", \"NDBI is a built-up index proxy\", \"NDVI decline does not prove deforestation\", \"LST is surface temperature, not air temperature\", \"Endpoint temperature change is not a climate trend\", \"No population or infrastructure exposure model\", \"ML scores are not calibrated probabilities\", \"Future-year forecasting is not validated\", \"Sensitivity ranges are not confidence intervals\", \"Sensitivity analysis varies weights only\", \"Map markers represent grid centroids\", \"Area totals represent classified grid footprints\"]}",
+    "source": "environmental_risk_metadata.json"
+  },
+  {
+    "id": "D0037",
+    "title": "Machine learning results: predictor_count",
+    "content": "{\"predictor_count\": 24}",
+    "source": "ml_model_summary.json"
+  },
+  {
+    "id": "D0038",
+    "title": "Machine learning results: total_cells",
+    "content": "{\"total_cells\": 1621}",
+    "source": "ml_model_summary.json"
+  },
+  {
+    "id": "D0039",
+    "title": "Machine learning results: training_cells",
+    "content": "{\"training_cells\": 1250}",
+    "source": "ml_model_summary.json"
+  },
+  {
+    "id": "D0040",
+    "title": "Machine learning results: testing_cells",
+    "content": "{\"testing_cells\": 371}",
+    "source": "ml_model_summary.json"
+  },
+  {
+    "id": "D0041",
+    "title": "Machine learning results: spatial_blocks",
+    "content": "{\"spatial_blocks\": 83}",
+    "source": "ml_model_summary.json"
+  },
+  {
+    "id": "D0042",
+    "title": "Machine learning results: spatial_overlap",
+    "content": "{\"spatial_overlap\": 0}",
+    "source": "ml_model_summary.json"
+  },
+  {
+    "id": "D0043",
+    "title": "Machine learning results: regression",
+    "content": "{\"regression\": {\"selected_model\": \"Ridge Regression\", \"baseline_rmse\": 0.08909380604118199, \"test_rmse\": 0.03110428674676849, \"test_r2\": 0.6677329164335726}}",
+    "source": "ml_model_summary.json"
+  },
+  {
+    "id": "D0044",
+    "title": "Machine learning results: classification",
+    "content": "{\"classification\": {\"selected_model\": \"Random Forest\", \"loss_threshold_pct\": 5, \"score_threshold\": 0.5, \"positive_training_cells\": 225, \"positive_testing_cells\": 63, \"no_skill_average_precision\": 0.16981132075471697, \"test_average_precision\": 0.6841342802477978, \"test_precision\": 0.5121951219512195, \"test_recall\": 0.6666666666666666, \"test_f1\": 0.5793103448275863, \"true_negatives\": 268, \"false_positives\": 40, \"false_negatives\": 21, \"true_positives\": 42, \"calibrated\": false}}",
+    "source": "ml_model_summary.json"
+  },
+  {
+    "id": "D0045",
+    "title": "Machine learning results: validation_scope",
+    "content": "{\"validation_scope\": \"Historical spatial holdout, not future-year validation\"}",
+    "source": "ml_model_summary.json"
+  },
+  {
+    "id": "D0046",
+    "title": "Environmental risk category",
+    "content": "{\"Risk_Category\":\"Very Low\",\"Grid_Cells\":772,\"Grid_Percentage\":47.5955610358,\"Area_km2\":718.4716069741,\"Area_Percentage\":48.3620029483,\"Mean_Stress_Index\":11.4225326783,\"Mean_LST_2025\":40.591800807,\"Mean_Recent_Loss_pct\":0.7517261456,\"Historical_Hotspot_Cells\":0,\"Mean_Category_Stability_pct\":97.3426165803}",
+    "source": "environmental_risk_summary.csv"
+  },
+  {
+    "id": "D0047",
+    "title": "Environmental risk category",
+    "content": "{\"Risk_Category\":\"Low\",\"Grid_Cells\":684,\"Grid_Percentage\":42.1701602959,\"Area_km2\":625.2103955556,\"Area_Percentage\":42.0843728543,\"Mean_Stress_Index\":29.0036372511,\"Mean_LST_2025\":43.9616648019,\"Mean_Recent_Loss_pct\":3.5163444516,\"Historical_Hotspot_Cells\":20,\"Mean_Category_Stability_pct\":92.9786549708}",
+    "source": "environmental_risk_summary.csv"
+  },
+  {
+    "id": "D0048",
+    "title": "Environmental risk category",
+    "content": "{\"Risk_Category\":\"Moderate\",\"Grid_Cells\":161,\"Grid_Percentage\":9.9260172626,\"Area_km2\":137.7848683205,\"Area_Percentage\":9.2746214927,\"Mean_Stress_Index\":45.4611373268,\"Mean_LST_2025\":42.9442484886,\"Mean_Recent_Loss_pct\":10.3762452982,\"Historical_Hotspot_Cells\":57,\"Mean_Category_Stability_pct\":82.9229813665}",
+    "source": "environmental_risk_summary.csv"
+  },
+  {
+    "id": "D0049",
+    "title": "Environmental risk category",
+    "content": "{\"Risk_Category\":\"High\",\"Grid_Cells\":5,\"Grid_Percentage\":0.3082614057,\"Area_km2\":4.1448970129,\"Area_Percentage\":0.2790027046,\"Mean_Stress_Index\":68.5645588871,\"Mean_LST_2025\":46.3612926639,\"Mean_Recent_Loss_pct\":7.8840019273,\"Historical_Hotspot_Cells\":1,\"Mean_Category_Stability_pct\":88.58}",
+    "source": "environmental_risk_summary.csv"
+  },
+  {
+    "id": "D0050",
+    "title": "Environmental risk category",
+    "content": "{\"Risk_Category\":\"Very High\",\"Grid_Cells\":0,\"Grid_Percentage\":0.0,\"Area_km2\":0.0,\"Area_Percentage\":0.0,\"Mean_Stress_Index\":null,\"Mean_LST_2025\":null,\"Mean_Recent_Loss_pct\":null,\"Historical_Hotspot_Cells\":0,\"Mean_Category_Stability_pct\":null}",
+    "source": "environmental_risk_summary.csv"
+  },
+  {
+    "id": "D0051",
+    "title": "Regression model performance",
+    "content": "{\"Model\":\"Ridge Regression\",\"CV_MAE\":0.023806318,\"CV_RMSE\":0.0356006041,\"CV_R2\":0.676975193,\"Test_MAE\":0.0233034245,\"Test_RMSE\":0.0311042867,\"Test_R2\":0.6677329164}",
+    "source": "ml_model_comparison.csv"
+  },
+  {
+    "id": "D0052",
+    "title": "Regression model performance",
+    "content": "{\"Model\":\"Random Forest\",\"CV_MAE\":0.0226280036,\"CV_RMSE\":0.0371281031,\"CV_R2\":0.6309717521,\"Test_MAE\":0.0219980753,\"Test_RMSE\":0.0316816767,\"Test_R2\":0.6552826518}",
+    "source": "ml_model_comparison.csv"
+  },
+  {
+    "id": "D0053",
+    "title": "Regression model performance",
+    "content": "{\"Model\":\"Gradient Boosting\",\"CV_MAE\":0.0234351315,\"CV_RMSE\":0.0373429272,\"CV_R2\":0.6345856714,\"Test_MAE\":0.0228936763,\"Test_RMSE\":0.0310206695,\"Test_R2\":0.6695169728}",
+    "source": "ml_model_comparison.csv"
+  },
+  {
+    "id": "D0054",
+    "title": "Classification model performance",
+    "content": "{\"Model\":\"Random Forest\",\"CV_Accuracy\":0.8178691243,\"CV_Balanced_Accuracy\":0.7361385528,\"CV_Precision\":0.4912713027,\"CV_Recall\":0.6100399851,\"CV_F1\":0.5336816491,\"CV_ROC_AUC\":0.856169792,\"CV_Average_Precision\":0.6096033762,\"Test_Accuracy\":0.8355795148,\"Test_Balanced_Accuracy\":0.7683982684,\"Test_Precision\":0.512195122,\"Test_Recall\":0.6666666667,\"Test_F1\":0.5793103448,\"Test_ROC_AUC\":0.8348278705,\"Test_Average_Precision\":0.6841342802}",
+    "source": "ml_classification_comparison.csv"
+  },
+  {
+    "id": "D0055",
+    "title": "Classification model performance",
+    "content": "{\"Model\":\"Gradient Boosting\",\"CV_Accuracy\":0.822565331,\"CV_Balanced_Accuracy\":0.7256008901,\"CV_Precision\":0.4885510664,\"CV_Recall\":0.5751737566,\"CV_F1\":0.5197582988,\"CV_ROC_AUC\":0.843364914,\"CV_Average_Precision\":0.6093202979,\"Test_Accuracy\":0.8490566038,\"Test_Balanced_Accuracy\":0.7828282828,\"Test_Precision\":0.5443037975,\"Test_Recall\":0.6825396825,\"Test_F1\":0.6056338028,\"Test_ROC_AUC\":0.8484333127,\"Test_Average_Precision\":0.7024080404}",
+    "source": "ml_classification_comparison.csv"
+  },
+  {
+    "id": "D0056",
+    "title": "Classification model performance",
+    "content": "{\"Model\":\"Logistic Regression\",\"CV_Accuracy\":0.7928587904,\"CV_Balanced_Accuracy\":0.7864983323,\"CV_Precision\":0.4587471302,\"CV_Recall\":0.7771409436,\"CV_F1\":0.5739543691,\"CV_ROC_AUC\":0.8325194962,\"CV_Average_Precision\":0.5339520778,\"Test_Accuracy\":0.8301886792,\"Test_Balanced_Accuracy\":0.7335858586,\"Test_Precision\":0.5,\"Test_Recall\":0.5873015873,\"Test_F1\":0.5401459854,\"Test_ROC_AUC\":0.8164296021,\"Test_Average_Precision\":0.6142313557}",
+    "source": "ml_classification_comparison.csv"
+  },
+  {
+    "id": "D0057",
+    "title": "Classification feature importance",
+    "content": "{\"Feature\":\"LST_2021\",\"Importance\":0.0353578613,\"Importance_Std\":0.0132082475}",
+    "source": "ml_classification_feature_importance.csv"
+  },
+  {
+    "id": "D0058",
+    "title": "Classification feature importance",
+    "content": "{\"Feature\":\"NDBI_Historical_Trend\",\"Importance\":0.0332258181,\"Importance_Std\":0.0237446981}",
+    "source": "ml_classification_feature_importance.csv"
+  },
+  {
+    "id": "D0059",
+    "title": "Classification feature importance",
+    "content": "{\"Feature\":\"LST_2022\",\"Importance\":0.0292594912,\"Importance_Std\":0.0076920042}",
+    "source": "ml_classification_feature_importance.csv"
+  },
+  {
+    "id": "D0060",
+    "title": "Classification feature importance",
+    "content": "{\"Feature\":\"LST_2023\",\"Importance\":0.0187830749,\"Importance_Std\":0.0215802674}",
+    "source": "ml_classification_feature_importance.csv"
+  },
+  {
+    "id": "D0061",
+    "title": "Classification feature importance",
+    "content": "{\"Feature\":\"LST_Historical_Trend\",\"Importance\":0.0181740535,\"Importance_Std\":0.0054325769}",
+    "source": "ml_classification_feature_importance.csv"
+  },
+  {
+    "id": "D0062",
+    "title": "Classification feature importance",
+    "content": "{\"Feature\":\"LST_2020\",\"Importance\":0.0178617345,\"Importance_Std\":0.007889324}",
+    "source": "ml_classification_feature_importance.csv"
+  },
+  {
+    "id": "D0063",
+    "title": "Classification feature importance",
+    "content": "{\"Feature\":\"NDVI_2024\",\"Importance\":0.0170483739,\"Importance_Std\":0.0077504119}",
+    "source": "ml_classification_feature_importance.csv"
+  },
+  {
+    "id": "D0064",
+    "title": "Classification feature importance",
+    "content": "{\"Feature\":\"NDVI_2023\",\"Importance\":0.016267492,\"Importance_Std\":0.0033967443}",
+    "source": "ml_classification_feature_importance.csv"
+  },
+  {
+    "id": "D0065",
+    "title": "Classification feature importance",
+    "content": "{\"Feature\":\"NDVI_Historical_StdDev\",\"Importance\":0.0153787647,\"Importance_Std\":0.0077241031}",
+    "source": "ml_classification_feature_importance.csv"
+  },
+  {
+    "id": "D0066",
+    "title": "Classification feature importance",
+    "content": "{\"Feature\":\"LST_Historical_Mean\",\"Importance\":0.0135138215,\"Importance_Std\":0.0041200898}",
+    "source": "ml_classification_feature_importance.csv"
+  },
+  {
+    "id": "D0067",
+    "title": "Classification feature importance",
+    "content": "{\"Feature\":\"NDBI_Historical_StdDev\",\"Importance\":0.0126337676,\"Importance_Std\":0.0064194737}",
+    "source": "ml_classification_feature_importance.csv"
+  },
+  {
+    "id": "D0068",
+    "title": "Classification feature importance",
+    "content": "{\"Feature\":\"NDBI_2023\",\"Importance\":0.0116309808,\"Importance_Std\":0.0033739273}",
+    "source": "ml_classification_feature_importance.csv"
+  },
+  {
+    "id": "D0069",
+    "title": "Classification feature importance",
+    "content": "{\"Feature\":\"LST_2024\",\"Importance\":0.0064810946,\"Importance_Std\":0.0032760101}",
+    "source": "ml_classification_feature_importance.csv"
+  },
+  {
+    "id": "D0070",
+    "title": "Classification feature importance",
+    "content": "{\"Feature\":\"NDVI_Historical_Trend\",\"Importance\":0.00628441,\"Importance_Std\":0.0044236159}",
+    "source": "ml_classification_feature_importance.csv"
+  },
+  {
+    "id": "D0071",
+    "title": "Classification feature importance",
+    "content": "{\"Feature\":\"NDBI_2020\",\"Importance\":0.0030187207,\"Importance_Std\":0.0036738915}",
+    "source": "ml_classification_feature_importance.csv"
+  },
+  {
+    "id": "D0072",
+    "title": "Environmental indicator normalization",
+    "content": "{\"Indicator\":\"Historical_Vegetation_Loss\",\"Source_Column\":\"Vegetation_Loss_Percentage\",\"Lower_Reference\":0.0,\"Upper_Reference\":17.5780130591,\"Positive_Cells\":1576,\"Positive_Percentage\":97.1639950678,\"Normalization_Method\":\"All-cell P95\",\"Weight\":0.25}",
+    "source": "risk_indicator_normalization.csv"
+  },
+  {
+    "id": "D0073",
+    "title": "Environmental indicator normalization",
+    "content": "{\"Indicator\":\"Recent_Vegetation_Loss\",\"Source_Column\":\"Loss_Percentage_2024_2025\",\"Lower_Reference\":0.0,\"Upper_Reference\":11.3580032681,\"Positive_Cells\":1565,\"Positive_Percentage\":96.4858199753,\"Normalization_Method\":\"All-cell P95\",\"Weight\":0.15}",
+    "source": "risk_indicator_normalization.csv"
+  },
+  {
+    "id": "D0074",
+    "title": "Environmental indicator normalization",
+    "content": "{\"Indicator\":\"Current_Thermal_Stress\",\"Source_Column\":\"LST_2025\",\"Lower_Reference\":38.0042819172,\"Upper_Reference\":48.8114516739,\"Positive_Cells\":1622,\"Positive_Percentage\":100.0,\"Normalization_Method\":\"P05-P95 relative temperature\",\"Weight\":0.25}",
+    "source": "risk_indicator_normalization.csv"
+  },
+  {
+    "id": "D0075",
+    "title": "Environmental indicator normalization",
+    "content": "{\"Indicator\":\"Temperature_Increase\",\"Source_Column\":\"LST_Change_C\",\"Lower_Reference\":0.0,\"Upper_Reference\":2.0886540446,\"Positive_Cells\":9,\"Positive_Percentage\":0.5548705302,\"Normalization_Method\":\"Positive maximum - sparse sample\",\"Weight\":0.2}",
+    "source": "risk_indicator_normalization.csv"
+  },
+  {
+    "id": "D0076",
+    "title": "Environmental indicator normalization",
+    "content": "{\"Indicator\":\"Built_Up_Index_Increase\",\"Source_Column\":\"NDBI_Change\",\"Lower_Reference\":0.0,\"Upper_Reference\":0.0347911385,\"Positive_Cells\":254,\"Positive_Percentage\":15.6596794081,\"Normalization_Method\":\"Positive-only P95\",\"Weight\":0.15}",
+    "source": "risk_indicator_normalization.csv"
+  },
+  {
+    "id": "D0077",
+    "title": "Annual environmental statistics 2020",
+    "content": "Unweighted grid-cell statistics. {\"Year\": 2020, \"NDVI_Mean\": 0.22707524717038435, \"NDVI_Min\": 0.05675261279539799, \"NDVI_Max\": 0.5638196026778404, \"NDVI_Valid_Cells\": 1622, \"NDBI_Mean\": 0.03937314737626079, \"NDBI_Min\": -0.17226026482204596, \"NDBI_Max\": 0.17796131284231032, \"NDBI_Valid_Cells\": 1622, \"LST_Mean\": 47.440372528522, \"LST_Min\": 32.72961412115606, \"LST_Max\": 55.87566574216959, \"LST_Valid_Cells\": 1622}",
+    "source": "delhi_environmental_risk_2025.csv"
+  },
+  {
+    "id": "D0078",
+    "title": "Annual environmental statistics 2021",
+    "content": "Unweighted grid-cell statistics. {\"Year\": 2021, \"NDVI_Mean\": 0.2564538622322782, \"NDVI_Min\": -0.028379467798358548, \"NDVI_Max\": 0.6620795805718152, \"NDVI_Valid_Cells\": 1622, \"NDBI_Mean\": 0.033486369659675295, \"NDBI_Min\": -0.279664035061983, \"NDBI_Max\": 0.1831772373813211, \"NDBI_Valid_Cells\": 1622, \"LST_Mean\": 44.70467436993883, \"LST_Min\": 34.84608244450034, \"LST_Max\": 52.868713582764805, \"LST_Valid_Cells\": 1621}",
+    "source": "delhi_environmental_risk_2025.csv"
+  },
+  {
+    "id": "D0079",
+    "title": "Annual environmental statistics 2022",
+    "content": "Unweighted grid-cell statistics. {\"Year\": 2022, \"NDVI_Mean\": 0.2754152379699399, \"NDVI_Min\": 0.02835955261527007, \"NDVI_Max\": 0.6914337563946957, \"NDVI_Valid_Cells\": 1622, \"NDBI_Mean\": 0.0185218476091303, \"NDBI_Min\": -0.2736858350298911, \"NDBI_Max\": 0.1632099618548205, \"NDBI_Valid_Cells\": 1622, \"LST_Mean\": 42.113507125651786, \"LST_Min\": 32.90848021467126, \"LST_Max\": 49.554216922522436, \"LST_Valid_Cells\": 1622}",
+    "source": "delhi_environmental_risk_2025.csv"
+  },
+  {
+    "id": "D0080",
+    "title": "Annual environmental statistics 2023",
+    "content": "Unweighted grid-cell statistics. {\"Year\": 2023, \"NDVI_Mean\": 0.29977652648731834, \"NDVI_Min\": 0.02536234000388862, \"NDVI_Max\": 0.8798419895674978, \"NDVI_Valid_Cells\": 1622, \"NDBI_Mean\": -0.009232812028171408, \"NDBI_Min\": -0.5220265192973841, \"NDBI_Max\": 0.17782342093192974, \"NDBI_Valid_Cells\": 1622, \"LST_Mean\": 37.43666289425418, \"LST_Min\": 29.783396436395503, \"LST_Max\": 46.59704272304268, \"LST_Valid_Cells\": 1622}",
+    "source": "delhi_environmental_risk_2025.csv"
+  },
+  {
+    "id": "D0081",
+    "title": "Annual environmental statistics 2024",
+    "content": "Unweighted grid-cell statistics. {\"Year\": 2024, \"NDVI_Mean\": 0.2288873990579862, \"NDVI_Min\": 0.012431003214239384, \"NDVI_Max\": 0.7129387720395591, \"NDVI_Valid_Cells\": 1622, \"NDBI_Mean\": 0.05396756900636198, \"NDBI_Min\": -0.37770847251706147, \"NDBI_Max\": 0.2095050256583002, \"NDBI_Valid_Cells\": 1622, \"LST_Mean\": 47.98087199091389, \"LST_Min\": 34.34404643438375, \"LST_Max\": 57.55628718080284, \"LST_Valid_Cells\": 1622}",
+    "source": "delhi_environmental_risk_2025.csv"
+  },
+  {
+    "id": "D0082",
+    "title": "Annual environmental statistics 2025",
+    "content": "Unweighted grid-cell statistics. {\"Year\": 2025, \"NDVI_Mean\": 0.29309872108242124, \"NDVI_Min\": -0.050476385388982435, \"NDVI_Max\": 0.6945232502831759, \"NDVI_Valid_Cells\": 1622, \"NDBI_Mean\": 0.004740774050469421, \"NDBI_Min\": -0.28655467203441476, \"NDBI_Max\": 0.1884525839044203, \"NDBI_Valid_Cells\": 1622, \"LST_Mean\": 42.26416733505746, \"LST_Min\": 31.298568979222786, \"LST_Max\": 52.41977922843315, \"LST_Valid_Cells\": 1622}",
+    "source": "delhi_environmental_risk_2025.csv"
+  },
+  {
+    "id": "D0083",
+    "title": "High-priority environmental grid",
+    "content": "{\"Latitude\":28.5403737394,\"Longitude\":76.8755638716,\"Environmental_Stress_Index\":75.1836979914,\"Environmental_Risk_Category\":\"High\",\"Dominant_Stress_Indicator\":\"Current_Thermal_Stress\",\"High_Priority_Stability_pct\":100.0,\"Vegetation_Loss_Percentage\":15.5099938245,\"Loss_Percentage_2024_2025\":0.4799997953,\"LST_2025\":49.264342139,\"LST_Change_C\":1.3044673864,\"NDBI_Change\":0.0347974275}",
+    "source": "environmental_priority_grids.csv"
+  },
+  {
+    "id": "D0084",
+    "title": "High-priority environmental grid",
+    "content": "{\"Latitude\":28.7092559076,\"Longitude\":77.0525667283,\"Environmental_Stress_Index\":72.5278417278,\"Environmental_Risk_Category\":\"High\",\"Dominant_Stress_Indicator\":\"Historical_Vegetation_Loss\",\"High_Priority_Stability_pct\":100.0,\"Vegetation_Loss_Percentage\":16.5700220175,\"Loss_Percentage_2024_2025\":7.3799910592,\"LST_2025\":44.3013420339,\"LST_Change_C\":1.007735988,\"NDBI_Change\":0.0347877521}",
+    "source": "environmental_priority_grids.csv"
+  },
+  {
+    "id": "D0085",
+    "title": "High-priority environmental grid",
+    "content": "{\"Latitude\":28.5312105235,\"Longitude\":76.8856197156,\"Environmental_Stress_Index\":71.0861673348,\"Environmental_Risk_Category\":\"High\",\"Dominant_Stress_Indicator\":\"Current_Thermal_Stress\",\"High_Priority_Stability_pct\":100.0,\"Vegetation_Loss_Percentage\":7.3899915022,\"Loss_Percentage_2024_2025\":3.9199933563,\"LST_2025\":49.6850534508,\"LST_Change_C\":2.0886540446,\"NDBI_Change\":0.0241193806}",
+    "source": "environmental_priority_grids.csv"
+  },
+  {
+    "id": "D0086",
+    "title": "High-priority environmental grid",
+    "content": "{\"Latitude\":28.5031346712,\"Longitude\":76.956627363,\"Environmental_Stress_Index\":62.9293909297,\"Environmental_Risk_Category\":\"High\",\"Dominant_Stress_Indicator\":\"Historical_Vegetation_Loss\",\"High_Priority_Stability_pct\":81.5,\"Vegetation_Loss_Percentage\":28.2666516055,\"Loss_Percentage_2024_2025\":15.2000190356,\"LST_2025\":41.432052871,\"LST_Change_C\":-0.2307502808,\"NDBI_Change\":0.077267596}",
+    "source": "environmental_priority_grids.csv"
+  },
+  {
+    "id": "D0087",
+    "title": "High-priority environmental grid",
+    "content": "{\"Latitude\":28.5751571511,\"Longitude\":76.9681811541,\"Environmental_Stress_Index\":61.095696452,\"Environmental_Risk_Category\":\"High\",\"Dominant_Stress_Indicator\":\"Historical_Vegetation_Loss\",\"High_Priority_Stability_pct\":62.5,\"Vegetation_Loss_Percentage\":19.9100055678,\"Loss_Percentage_2024_2025\":12.4400063901,\"LST_2025\":47.1236728249,\"LST_Change_C\":-2.5477733346,\"NDBI_Change\":-0.0135852542}",
+    "source": "environmental_priority_grids.csv"
+  }
+]

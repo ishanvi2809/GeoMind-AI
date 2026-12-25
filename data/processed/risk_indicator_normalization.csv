@@ -1,0 +1,6 @@
+Indicator,Source_Column,Lower_Reference,Upper_Reference,Positive_Cells,Positive_Percentage,Normalization_Method,Weight
+Historical_Vegetation_Loss,Vegetation_Loss_Percentage,0.0,17.57801305906822,1576,97.16399506781751,All-cell P95,0.25
+Recent_Vegetation_Loss,Loss_Percentage_2024_2025,0.0,11.35800326814847,1565,96.48581997533908,All-cell P95,0.15
+Current_Thermal_Stress,LST_2025,38.004281917205766,48.81145167388767,1622,100.0,P05-P95 relative temperature,0.25
+Temperature_Increase,LST_Change_C,0.0,2.0886540445988686,9,0.5548705302096177,Positive maximum - sparse sample,0.2
+Built_Up_Index_Increase,NDBI_Change,0.0,0.03479113848862113,254,15.659679408138102,Positive-only P95,0.15

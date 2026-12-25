@@ -1,0 +1,32 @@
+{
+    "predictor_count": 24,
+    "total_cells": 1621,
+    "training_cells": 1250,
+    "testing_cells": 371,
+    "spatial_blocks": 83,
+    "spatial_overlap": 0,
+    "regression": {
+        "selected_model": "Ridge Regression",
+        "baseline_rmse": 0.08909380604118199,
+        "test_rmse": 0.03110428674676849,
+        "test_r2": 0.6677329164335726
+    },
+    "classification": {
+        "selected_model": "Random Forest",
+        "loss_threshold_pct": 5,
+        "score_threshold": 0.5,
+        "positive_training_cells": 225,
+        "positive_testing_cells": 63,
+        "no_skill_average_precision": 0.16981132075471697,
+        "test_average_precision": 0.6841342802477978,
+        "test_precision": 0.5121951219512195,
+        "test_recall": 0.6666666666666666,
+        "test_f1": 0.5793103448275863,
+        "true_negatives": 268,
+        "false_positives": 40,
+        "false_negatives": 21,
+        "true_positives": 42,
+        "calibrated": false
+    },
+    "validation_scope": "Historical spatial holdout, not future-year validation"
+}
