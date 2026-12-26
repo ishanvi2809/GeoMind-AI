@@ -1,11 +1,23 @@
 # GeoMind AI
 
-### Geospatial Environmental Intelligence and AI-Assisted Decision Support
+### Geospatial Environmental Intelligence & AI-Assisted Decision Support
 
-GeoMind AI is an integrated environmental intelligence system
-that combines satellite remote sensing, geospatial analytics,
-machine learning and local generative AI to assess environmental
-conditions across Delhi, India.
+[![Live dashboard](https://img.shields.io/badge/Live%20dashboard-Streamlit-red)](https://geomind-ai-delhi.streamlit.app/) [![Python](https://img.shields.io/badge/Python-3.13-blue)](https://www.python.org/) [![Repository](https://img.shields.io/badge/Source-GitHub-black)](https://github.com/ishanvi2809/GeoMind-AI)
+
+GeoMind AI is an end-to-end geospatial AI platform for historical environmental assessment in Delhi, India. It integrates satellite imagery, spatial clustering, machine learning, environmental stress screening and retrieval-augmented generation (RAG) in an interactive, publicly deployed dashboard.
+
+**[Launch the live application](https://geomind-ai-delhi.streamlit.app/)** · **[Explore the source code](https://github.com/ishanvi2809/GeoMind-AI)**
+
+## Project highlights
+
+| Spatial analytics | Machine learning | AI and deployment |
+|---|---|---|
+| 1,622 assessed grids | 0.835 held-out ROC-AUC | Gemini 3.5 Flash-Lite + RAG |
+| 91.71 km² detected NDVI loss (2020–2025) | 65% lower regression RMSE vs zero-change baseline | Public Streamlit dashboard |
+| 12 DBSCAN clusters | Spatially grouped validation | Local Ollama alternative |
+| 5 high-priority screening grids | 24 historical predictors | Source-linked numerical and analytical answers |
+
+These results describe historical May observations and spatial validation, not confirmed deforestation, future forecasting or independently validated environmental hazards.
 
 ## 1. Project Objectives
 
@@ -49,7 +61,9 @@ forecasting platform.
 | Local language model | Qwen 2.5 3B |
 | Embedding model | Nomic Embed Text |
 | Local AI runtime | Ollama |
-| Retrieval | NumPy cosine similarity and structured retrieval |
+| Hosted language model | Gemini 3.5 Flash-Lite (REST API) |
+| Retrieval | Structured calculations, TF-IDF text retrieval, local Nomic embeddings and cosine similarity |
+| Deployment | GitHub, Streamlit Community Cloud |
 
 ## 4. System Architecture
 
@@ -72,8 +86,10 @@ flowchart TD
     K --> M[Integrated Environmental Dataset]
     L --> M
     M --> N[Knowledge Base]
-    N --> O[Structured and Semantic Retrieval]
-    O --> P[Local AI Assistant]
+    N --> O[Structured and Document Retrieval]
+    O --> P[Hybrid AI Assistant]
+    P --> R[Gemini Cloud or Local Ollama]
+    R --> Q
     M --> Q[Streamlit Dashboard]
     P --> Q
 ```
@@ -202,26 +218,17 @@ Sensitivity analysis evaluates 1,000 alternative
 weight scenarios with weight perturbations of
 up to 30 percent followed by renormalization.
 
-### AI Assistant
+### AI Assistant: hybrid RAG architecture
 
-The assistant uses a hybrid retrieval architecture:
+The assistant routes questions by intent rather than sending every query to a language model.
 
-- Deterministic numerical retrieval
-- Verified methodology excerpts
-- Semantic document retrieval
-- Local Qwen language model
-- Source identifiers
-- Evidence fallback
-- Historical forecasting safeguards
+- **Direct statistics:** deterministic calculations from processed datasets.
+- **Methodology:** source-linked excerpts from the project knowledge base.
+- **Analytical and multi-topic questions:** retrieved evidence supplied to Gemini 3.5 Flash-Lite when an API key is configured, or local Qwen 2.5 3B in the supported Windows environment.
+- **Retrieval:** TF-IDF document search in hosted mode; Nomic embeddings and NumPy cosine similarity in local mode, with text retrieval fallback.
+- **Safeguards:** citation identifier checks, historical forecasting restrictions and retrieved-evidence fallback when synthesis fails.
 
-The knowledge base contains project-specific
-methodology, statistics and analytical results.
-
-Semantic retrieval uses Nomic embeddings and
-cosine similarity.
-
-Citation identifiers improve traceability but
-do not guarantee factual correctness.
+The knowledge base contains project methodology, statistics and analytical outputs. A normalized line-ending source manifest checks whether underlying analytical files have changed. Citation identifiers improve traceability but do not independently verify every generated claim.
 
 ## 6. Key Results
 
@@ -354,7 +361,6 @@ GeoMind-AI/
 │   │   └── retriever.py
 │   └── llm/
 │       └── assistant.py
-├── .env
 ├── .gitignore
 ├── requirements.txt
 ├── requirements-lock.txt
@@ -363,7 +369,14 @@ GeoMind-AI/
 
 ## 11. Installation
 
-Install Python 3.13 and Ollama.
+Install Python 3.13. Ollama is optional for dashboard exploration and hosted Gemini inference; install it for local LLM inference or knowledge base rebuilding.
+
+Clone the repository:
+
+```powershell
+git clone https://github.com/ishanvi2809/GeoMind-AI.git
+cd GeoMind-AI
+```
 
 Open PowerShell in the project root directory.
 
@@ -388,7 +401,7 @@ python -m pip install -r requirements.txt
 The requirements-lock.txt file records the
 complete original working Python environment.
 
-Download the local AI models:
+For local AI inference or knowledge base rebuilding, download the local models:
 
 ```powershell
 ollama pull qwen2.5:3b
@@ -425,7 +438,7 @@ to explore existing processed outputs.
 
 ## 13. Running the Dashboard
 
-Ensure Ollama is running for AI functionality.
+The committed processed datasets allow dashboard exploration without Earth Engine authentication or an LLM. For local AI synthesis on Windows, start Ollama. Alternatively, configure Gemini as described below.
 
 From the project root:
 
@@ -444,6 +457,30 @@ Street map tiles require internet access.
 
 ## 14. Running the AI Assistant
 
+### Hosted Gemini mode (optional)
+
+Obtain an API key from [Google AI Studio](https://aistudio.google.com/). Set it in the current PowerShell session without committing it to Git:
+
+```powershell
+$secure = Read-Host "Gemini API key" -AsSecureString
+$env:GEMINI_API_KEY = [System.Net.NetworkCredential]::new("", $secure).Password
+Remove-Variable secure
+$env:GEMINI_MODEL = "gemini-3.5-flash-lite"
+python -m streamlit run dashboard/app.py
+```
+
+For Streamlit Community Cloud, configure the following in the application's private Secrets settings (not in the repository):
+
+```toml
+GEMINI_API_KEY = "YOUR_API_KEY"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+GEOMIND_MODE = "cloud"
+```
+
+Never commit credentials. Hosted generation depends on model availability and API quotas; public visitors share the configured application's quota. If generation is unavailable, the assistant can return retrieved evidence instead.
+
+### Command-line assistant
+
 ```powershell
 python src/llm/assistant.py
 ```
@@ -455,6 +492,8 @@ Example questions:
 - How reliable is the classification model?
 - How has land surface temperature changed?
 - Explain the Environmental Stress Index.
+- What interventions would you recommend for Delhi?
+- How can vegetation loss and thermal stress be addressed together?
 - Assess the grid at 28.5404, 76.8756.
 
 Ask standalone questions for best results.
@@ -478,7 +517,7 @@ python src/rag/knowledge_base.py
 ```
 
 Rebuilding requires Earth Engine access,
-internet connectivity and sufficient processing time.
+internet connectivity and sufficient processing time. Knowledge base rebuilding also requires the local Nomic embedding model and Ollama.
 
 Rebuild the knowledge base whenever its
 underlying analytical source files change.
@@ -501,6 +540,8 @@ Completed checks:
 - Structured AI retrieval
 - Methodology retrieval
 - Coordinate-based grid assessment
+- Gemini API generation and local hybrid routing tests
+- Public Streamlit deployment and manual public assistant tests (recommendations, multi-topic analysis and deterministic vegetation-loss retrieval)
 
 Clean-environment installation and complete
 pipeline regeneration require separate verification.
@@ -520,8 +561,10 @@ pipeline regeneration require separate verification.
 - Future-year forecasting has not been validated.
 - Correlation does not establish causation.
 - Sensitivity stability is not statistical confidence.
-- Complex AI questions may return retrieved evidence
-  rather than a synthesized answer.
+- Complex AI questions may return retrieved evidence rather than a synthesized answer.
+- Generated answers may contain imprecise wording, unsupported interpretations or formatting errors despite citations; consult the underlying evidence.
+- Hosted AI availability depends on API quotas and provider model availability.
+- Risk indicator weights and normalization are study-specific; overlapping vegetation indicators may influence the composite score.
 
 ## 18. Intended Use
 
@@ -535,7 +578,6 @@ or professional environmental evaluation.
 
 ## 19. Project Status
 
-Functional research prototype implemented.
+**Functional research prototype — publicly deployed.** The dashboard, historical analytics, spatially validated ML models and hosted RAG assistant have been implemented and manually tested. Full clean-environment pipeline regeneration and independent field validation remain outside the verified release scope.
 
-Final reproducibility and release checks should
-be completed before external distribution.
+**Author:** Ishanvi Verma
