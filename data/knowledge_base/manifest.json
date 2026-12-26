@@ -2,15 +2,17 @@
   "embedding_model": "nomic-embed-text",
   "document_count": 87,
   "embedding_dimensions": 768,
+  "hash_format": "normalized-lf-v1",
   "source_hashes": {
-    "delhi_environmental_risk_2025.csv": "85ab884d145467f7e8bd812efe9332f74c83b38d614d9ac563793606f9f15633",
-    "environmental_risk_summary.csv": "abfc90426997a9ee8a947a123d0a9a18adb51b34b9526a53c0e0aaf9b61ccd86",
-    "environmental_risk_metadata.json": "c5ea09b9a435531a99f16974e81e647122936a6ed766540d3a79102b42dba32e",
-    "ml_model_summary.json": "18378b63533642ad4c971bb3599c75e6849f84142ef6b20445344359485cb413",
-    "ml_model_comparison.csv": "119ccc6f9877f47e4205d2b6393d40df70251f3870b6905488725c59f4a11107",
-    "ml_classification_comparison.csv": "35f51900dc0adee70f994c2534c285f6123c876cbb2aaa3cd589614c8e1f9fc8",
-    "ml_classification_feature_importance.csv": "7780a14bb67c6dadf8b4cb55e5a4fefb65c0a987aba984d8467f20d2b6d33281",
-    "risk_indicator_normalization.csv": "a3bc9bb4b1e99c798a8368796ec50c5bc5f89f08d24f4d89cceded012534c996",
-    "environmental_priority_grids.csv": "38d7e27ae7c9f30dae8c0398d938b42d21169bb0f7f1f60448bffacff6cea369"
+    "delhi_environmental_risk_2025.csv": "2c417e6900ddfe1dd368d6e1f8f539ee2530962cef2cf2e3f79ecc9ce1205670",
+    "environmental_risk_summary.csv": "2647510b61cda86d9daf2dd3d6f1aabcd06cc754adef1267f2586bfe671c5f85",
+    "environmental_risk_metadata.json": "1018a4f3baafa1726ec32f7f4a65297fb496440cd3f67b7617e7c65fbc2353b2",
+    "ml_model_summary.json": "5179fac6a582295a9fece1d52191e2f55827c82468fe55698282b1faa97bad4a",
+    "ml_model_comparison.csv": "731987e1ea56720827399c8c7e224d732c6ad77ee889d0d430e205ea76155081",
+    "ml_classification_comparison.csv": "066b960d2bd0c58804f31f27f1081c8a793801a11e0a3922f48371ded8521c8f",
+    "ml_classification_feature_importance.csv": "8fa9e4796e6332836d495ca2dc69d3852d7bfcbc314f1154ce41ee955ef9488e",
+    "ml_feature_importance.csv": "07017ebf5f3edbb9c16f9238bfedfeb68093aaae0ff1cb021202b83a206209ba",
+    "risk_indicator_normalization.csv": "5245f125766ccc92bd38ef83feb7c4adf8a03bb16b1725af18c41609b3ac7498",
+    "environmental_priority_grids.csv": "78cab55961a633facd802cb9c91fb6d4cb6c9c840acdd775b981ebadf2a0d01c"
   }
 }

@@ -2,6 +2,8 @@
 import json
 import re
 import hashlib
+import os
+from sklearn.feature_extraction.text import TfidfVectorizer
 import requests
 import numpy as np
 import pandas as pd
@@ -51,6 +53,10 @@ class GeoMindRetriever:
             )
 
         self.verify_sources()
+        self.vectorizer = TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True)
+        self.text_matrix = self.vectorizer.fit_transform([
+            (doc["title"] + " ") * 3 + doc["content"] for doc in self.documents
+        ])
 
         self.risk = pd.read_csv(
             DATA / "delhi_environmental_risk_2025.csv"
@@ -78,6 +84,8 @@ class GeoMindRetriever:
 
     def verify_sources(self):
 
+        if self.manifest.get("hash_format") != "normalized-lf-v1":
+            raise RuntimeError("Rebuild the knowledge base using the updated builder.")
         for filename, expected_hash in (
             self.manifest["source_hashes"].items()
         ):
@@ -85,7 +93,7 @@ class GeoMindRetriever:
             path = DATA / filename
 
             actual_hash = hashlib.sha256(
-                path.read_bytes()
+                path.read_bytes().replace(b"\r\n", b"\n")
             ).hexdigest()
 
             if actual_hash != expected_hash:
@@ -99,7 +107,21 @@ class GeoMindRetriever:
     # SEMANTIC RETRIEVAL
     # ------------------------------------------
 
+    def text_search(self, question, top_k=5):
+        vector = self.vectorizer.transform([question])
+        scores = (self.text_matrix @ vector.T).toarray().ravel()
+        return [dict(self.documents[int(i)], similarity=float(scores[i]))
+                for i in np.argsort(scores)[::-1][:top_k] if scores[i] > 0]
+
     def semantic_search(self, question, top_k=5):
+        if os.getenv("GEMINI_API_KEY") or os.getenv("GEOMIND_MODE") == "cloud" or os.name != "nt":
+            return self.text_search(question, top_k)
+        try:
+            return self.local_semantic_search(question, top_k)
+        except (requests.RequestException, ValueError, KeyError, IndexError):
+            return self.text_search(question, top_k)
+
+    def local_semantic_search(self, question, top_k=5):
 
         response = requests.post(
             f"{OLLAMA_URL}/api/embed",
@@ -110,7 +132,7 @@ class GeoMindRetriever:
                 ),
                 "keep_alive": "2m"
             },
-            timeout=120
+            timeout=(3, 120)
         )
 
         response.raise_for_status()
@@ -156,6 +178,9 @@ class GeoMindRetriever:
     def structured_search(self, question):
 
         q = question.lower()
+        intervention = bool(re.search(r"\b(recommend\w*|intervention\w*|mitigat\w*|suggest\w*|address\w*|tackle\w*|strateg\w*|solutions?|measures|actions?|prevent\w*|protect\w*|restore\w*|improv\w*|reduc\w*|manag\w*|prioriti[sz]\w*)\b", q)) or q.startswith(("how can ", "how should ", "what should ", "how to "))
+        if intervention:
+            q += " environmental risk priority vegetation loss thermal temperature dominant contribution hotspot"
 
         evidence = []
 
@@ -224,7 +249,7 @@ class GeoMindRetriever:
 
             add(
                 "Ranked high-priority grids",
-                self.priority[columns]
+                self.priority.sort_values("Environmental_Stress_Index", ascending=False)[columns]
                 .head(10)
                 .round(4)
                 .to_json(orient="records"),
@@ -579,4 +604,12 @@ class GeoMindRetriever:
             top_k=top_k
         )
 
+        # Explicitly retrieve intervention methodology instead of relying on lexical rank.
+        intervention = bool(re.search(r"\b(recommend\w*|intervention\w*|mitigat\w*|suggest\w*|address\w*|tackle\w*|strateg\w*|solutions?|measures|actions?|prevent\w*|protect\w*|restore\w*|improv\w*|reduc\w*|manag\w*|prioriti[sz]\w*)\b", question.lower())) or question.lower().startswith(("how can ", "how should ", "what should ", "how to "))
+        if intervention:
+            titles = {"Environmental intervention guidance", "Environmental stress interpretation", "Weight sensitivity analysis", "Vegetation change detection", "Land surface temperature"}
+            required = [doc for doc in self.documents if doc["title"] in titles]
+            preferred = {"Ranked high-priority grids", "Environmental risk summary", "Detected vegetation-loss area", "Mean indicator contributions", "Assessment scope"}
+            ordered = required + [item for item in structured if item["title"] in preferred] + [item for item in structured if item["title"] not in preferred] + semantic
+            return list({item["id"]: item for item in ordered}.values())
         return structured + semantic

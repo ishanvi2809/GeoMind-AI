@@ -244,7 +244,7 @@ elif page=='Environmental risk':
 
 elif page=='AI Assistant':
     st.title('GeoMind AI Assistant')
-    st.caption('Local Qwen 2.5 3B · deterministic statistics · methodology retrieval · RAG')
+    st.caption('Evidence-grounded assistant · deterministic statistics · methodology retrieval · optional LLM synthesis')
     if 'geomind_chat' not in st.session_state:
         st.session_state.geomind_chat=[]
     if st.button('Clear conversation'):
@@ -278,7 +278,9 @@ elif page=='AI Assistant':
                 show_answer(result)
                 st.session_state.geomind_chat.append({'question':question,'result':result})
             except Exception as exc:
-                st.error(f'Assistant unavailable: {exc}. Check Ollama and the knowledge base.')
+                st.error('Assistant unavailable. Check the knowledge base and application logs.')
+                import logging
+                logging.exception('GeoMind assistant error')
     st.info('Complex answers may fall back to source excerpts. Citation identifiers do not guarantee factual accuracy. Ask standalone questions.')
 
 elif page=='Methodology':

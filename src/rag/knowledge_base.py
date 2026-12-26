@@ -45,7 +45,7 @@ def build_knowledge_base():
             raise FileNotFoundError(path)
 
         source_hashes[filename] = hashlib.sha256(
-            path.read_bytes()
+            path.read_bytes().replace(b"\r\n", b"\n")
         ).hexdigest()
 
         return pd.read_csv(path)
@@ -58,7 +58,7 @@ def build_knowledge_base():
             raise FileNotFoundError(path)
 
         source_hashes[filename] = hashlib.sha256(
-            path.read_bytes()
+            path.read_bytes().replace(b"\r\n", b"\n")
         ).hexdigest()
 
         return json.loads(
@@ -100,6 +100,8 @@ def build_knowledge_base():
     importance = read_csv(
         "ml_classification_feature_importance.csv"
     )
+
+    read_csv("ml_feature_importance.csv")
 
     normalization = read_csv(
         "risk_indicator_normalization.csv"
@@ -532,6 +534,7 @@ def build_knowledge_base():
         "embedding_model": EMBED_MODEL,
         "document_count": len(documents),
         "embedding_dimensions": matrix.shape[1],
+        "hash_format": "normalized-lf-v1",
         "source_hashes": source_hashes
     }
 

@@ -1,5 +1,6 @@
 
 import sys
+import os
 import re
 import json
 import requests
@@ -55,6 +56,8 @@ RULES:
 17. Do not claim access to real-time satellite data.
 18. Do not select models using held-out test performance.
 19. Keep answers concise and evidence-grounded.
+20. For intervention questions, connect recommendations to actual retrieved findings, prioritize robust high-priority grids, and distinguish observed findings from conditional actions. Explain how proposed actions address the indicators; do not invent effectiveness estimates or site conditions.
+21. Answer every part of a multi-topic question. Do not substitute a statistical summary for requested recommendations. Cite the relevant evidence for each substantive claim.
 """
 
 
@@ -1285,6 +1288,20 @@ class GeoMindAssistant:
 
             return self.forecast_response()
 
+        # Analytical intent takes precedence over single-topic handlers.
+        if re.search(r"\b(recommend\w*|intervention\w*|mitigat\w*|suggest\w*|address\w*|tackle\w*|strateg\w*|solutions?|measures|actions?|prevent\w*|protect\w*|restore\w*|improv\w*|reduc\w*|manag\w*|prioriti[sz]\w*|relationship|correlation|correlat\w*|trade.off\w*|compare|comparison|versus|impact|affect\w*|influence\w*|together|combined)\b", q) or q.startswith(("how can ", "how should ", "what should ", "how to ", "why ")):
+            return None
+
+        topics = sum(bool(re.search(pattern, q)) for pattern in (
+            r"\b(ndvi|vegetation|greenness|green cover)\b",
+            r"\b(lst|temperature|thermal|heat|warming|cooling)\b",
+            r"\b(ndbi|built.up|urbanization|construction)\b",
+            r"\b(regression|ridge|rmse)\b",
+            r"\b(classification|classifier|random forest|roc.auc)\b",
+        ))
+        if topics > 1:
+            return None
+
         coordinate = re.search(
             r"(-?\d{1,2}\.\d+)\s*,\s*"
             r"(-?\d{1,3}\.\d+)",
@@ -1595,40 +1612,48 @@ class GeoMindAssistant:
                     + allowed_citations
                     + "\n\nUse these exact citation "
                       "identifiers. Answer concisely "
-                      "and do not calculate statistics."
+                      "and do not calculate statistics. For recommendations, use actual assessment findings and explain conditional actions, priorities and verification needs."
                 )
             }
         ]
 
         try:
 
-            response = requests.post(
-                f"{OLLAMA_URL}/api/chat",
-                json={
-                    "model": LLM_MODEL,
-                    "messages": messages,
-                    "stream": False,
-                    "keep_alive": "5m",
-                    "options": {
-                        "temperature": 0.0,
-                        "num_ctx": 8192,
-                        "num_predict": 850
-                    }
-                },
-                timeout=600
-            )
-
-            response.raise_for_status()
-
-            payload = response.json()
-
-            answer = payload[
-                "message"
-            ]["content"].strip()
+            key = os.getenv("GEMINI_API_KEY")
+            if key:
+                model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").removeprefix("models/")
+                response = requests.post(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                    headers={"x-goog-api-key": key},
+                    json={"systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+                          "contents": [{"role": "user", "parts": [{"text": messages[1]["content"]}]}],
+                          "generationConfig": {"temperature": 0, "maxOutputTokens": 2048}},
+                    timeout=(5, 60)
+                )
+                response.raise_for_status()
+                choice = response.json()["candidates"][0]
+                answer = "\n".join(part.get("text", "") for part in choice["content"]["parts"] if not part.get("thought")).strip()
+                payload = {"done_reason": "length" if choice.get("finishReason") == "MAX_TOKENS" else choice.get("finishReason")}
+                mode = "Gemini + project evidence retrieval"
+            elif os.getenv("GEOMIND_MODE") == "cloud" or os.name != "nt":
+                return self.evidence_fallback(included)
+            else:
+                response = requests.post(
+                    f"{OLLAMA_URL}/api/chat",
+                    json={"model": LLM_MODEL, "messages": messages, "stream": False,
+                          "keep_alive": "5m", "options": {"temperature": 0.0,
+                          "num_ctx": 8192, "num_predict": 850}}, timeout=(3, 600)
+                )
+                response.raise_for_status()
+                payload = response.json()
+                answer = payload["message"]["content"].strip()
+                mode = "Local LLM + RAG"
 
         except (
             requests.RequestException,
             KeyError,
+            IndexError,
+            TypeError,
             ValueError
         ):
 
@@ -1666,7 +1691,7 @@ class GeoMindAssistant:
         return self.response(
             answer,
             included,
-            "LLM + RAG",
+            mode,
             cited_ids=valid_ids
         )
 
